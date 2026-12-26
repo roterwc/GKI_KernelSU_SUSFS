@@ -950,7 +950,7 @@ jobs:
             local task="$1"
             echo ">> ./gradlew $task"
             set -o pipefail
-            if ! ./gradlew "$task" 2>&1 | tee "/tmp/gradle-${flavor}.log"; then
+            if ! ./gradlew $task 2>&1 | tee "/tmp/gradle-${flavor}.log"; then
               echo "--- gradle $task FAILED for $flavor ---" >&2
               tail -n 200 "/tmp/gradle-${flavor}.log" 2>/dev/null || true
               return 1
