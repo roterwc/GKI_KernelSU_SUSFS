@@ -945,6 +945,17 @@ jobs:
           fi
           echo "--- manager/gradle.properties (stock + key only) ---"
           cat gradle.properties || true
+          # ── Limit memory so the Gradle daemon is not OOM-killed on the 8GB runner ──
+          {
+            echo "org.gradle.daemon=false"
+            echo "org.gradle.parallel=false"
+            echo "org.gradle.workers.max=1"
+            echo "org.gradle.vfs.watch=false"
+            echo "android.r8.maxWorkers=1"
+            echo "org.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=768m"
+          } >> gradle.properties
+          echo "--- gradle.properties after memory cap ---"
+          tail -n 8 gradle.properties
           # ── Stock gradle invocation per upstream ──
           gradle_build() {
             local task="$1"
